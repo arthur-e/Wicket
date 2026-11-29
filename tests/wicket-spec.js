@@ -640,6 +640,22 @@ describe('Edge Cases: ', function () {
         wkt.delimiter = ' ';
     });
 
+    it('should reject a long unterminated string quickly (no catastrophic backtracking)', function () {
+        var inputs = ['0(' + Array(50001).join('\t'), '0(' + Array(50001).join('\n'), 'POINT(30' + Array(50001).join(' ')];
+        inputs.forEach(function (str) {
+            var start = Date.now();
+            expect(function () { wkt.read(str); }).to.throw();
+            expect(Date.now() - start).to.be.below(1000);
+        });
+    });
+
+    it('should still read WKT with whitespace or a line break before the closing paren', function () {
+        wkt.read('POINT( 30 10 )');
+        expect(wkt.components).deep.equal([{ x: 30, y: 10 }]);
+        wkt.read('POINT(30 10\n)');
+        expect(wkt.components).deep.equal([{ x: 30, y: 10 }]);
+    });
+
     it('should read a POINT string with single-digit coordinates', function () {
         var test = {
             str: 'POINT(4 4)',

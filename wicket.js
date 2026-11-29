@@ -149,7 +149,11 @@
          * @ignore
          */
         this.regExes = {
-            'typeStr': /^\s*(\w+)\s*\(\s*(.*)\s*\)\s*$/,
+            // Each whitespace run can be matched only one way: the body must start with a
+            // non-space character, and the gap before ")" is matched only after a line break
+            // (which "." cannot cross). The former \s*(.*)\s* could split one run three ways
+            // (catastrophic backtracking). An empty body leaves group 2 undefined; see read().
+            'typeStr': /^\s*(\w+)\s*\(\s*(?:(\S.*)(?:[\n\r\u2028\u2029]\s*)?)?\)\s*$/,
             'spaces': /\s+|\+/, // Matches the '+' or the empty space
             'numeric': /-*\d+(\.*\d+)?/,
             'comma': /\s*,\s*/,
@@ -519,7 +523,7 @@
         matches = this.regExes.typeStr.exec(str);
         if (matches) {
             this.type = matches[1].toLowerCase();
-            this.base = matches[2];
+            this.base = matches[2] || '';
             if (this.ingest[this.type]) {
                 this.components = this.ingest[this.type].apply(this, [this.base]);
             }
