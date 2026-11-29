@@ -1,3 +1,8 @@
+const playwright = require('playwright');
+
+// Point Karma's Chrome launcher to Playwright's Chromium binary
+process.env.CHROME_BIN = playwright.chromium.executablePath();
+
 module.exports = function(config) {
     config.set({
         basePath: '',
@@ -5,7 +10,7 @@ module.exports = function(config) {
         colors: true,
         logLevel: 'INFO',
         autoWatch: false,
-        browsers: ['PhantomJS'],
+        browsers: ['ChromiumHeadless'],
         phantomjsLauncher: {
             // Have phantomjs exit if a ResourceError is encountered (useful if karma exits without killing phantom)
             exitOnResourceError: false,
