@@ -292,6 +292,11 @@
         }
         coords = obj.coordinates;
 
+        if (this.type === 'polygon' && coords.length &&
+            (!Wkt.isArray(coords[0]) || !Wkt.isArray(coords[0][0]))) {
+            throw TypeError('GeoJSON Polygon coordinates must be an array of rings');
+        }
+
         if (!Wkt.isArray(coords[0])) { // Point
             this.components.push({
                 x: coords[0],

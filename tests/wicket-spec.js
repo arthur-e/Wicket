@@ -1933,6 +1933,18 @@ describe('GeoJSON Cases:', function () {
             expect(a.write()).deep.equal(cases.linestring.str);
         });
 
+        it('should reject a Polygon string with a flat coordinate array', function () {
+            expect(function () {
+                new Wkt.Wkt('{"type":"Polygon","coordinates":[1,2,3,4,5,6,1,2]}');
+            }).to.throw(TypeError);
+        });
+
+        it('should reject a Polygon object missing the ring array', function () {
+            expect(function () {
+                new Wkt.Wkt({type: 'Polygon', coordinates: [[1, 2], [3, 4], [5, 6], [1, 2]]});
+            }).to.throw(TypeError);
+        });
+
         it('should parse a GeoJSON Polygon string', function () {
             var a = new Wkt.Wkt(cases.polygon.jsonStr);
             expect(a.write()).deep.equal(cases.polygon.str);
