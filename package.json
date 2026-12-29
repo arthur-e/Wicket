@@ -82,7 +82,7 @@
     "leaflet-providers": "git://github.com/leaflet-extras/leaflet-providers#master",
     "mocha": "^12.0.3",
     "playwright": "^1.65.1",
-    "uglify-js": "2.4.x"
+    "uglify-js": "^2.8.29"
   },
   "dependencies": {
     "nvm": "^0.0.4",
