@@ -704,6 +704,14 @@ describe('Edge Cases: ', function () {
         expect(wkt.components).deep.equal(test.cmp);
     });
 
+    it('should read the x and y of 3D POLYGON and MULTIPOLYGON strings', function () {
+        wkt.read('POLYGON((30 10 5,10 20 5,20 40 5,30 10 5),(20 20 5,20 25 5,25 20 5,20 20 5))');
+        expect(wkt.write()).equal('POLYGON((30 10,10 20,20 40,30 10),(20 20,20 25,25 20,20 20))');
+
+        wkt.read('MULTIPOLYGON(((30 10 5,10 20 5,20 40 5,30 10 5)),((1 1 0,2 1 0,2 2 0,1 1 0)))');
+        expect(wkt.write()).equal('MULTIPOLYGON(((30 10,10 20,20 40,30 10)),((1 1,2 1,2 2,1 1)))');
+    });
+
     it('should read a POLYGON string with single-digit coordinates', function () {
         var test = {
             str: 'POLYGON((4 4,3 5,6 7,7 5,4 4))',
