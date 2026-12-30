@@ -829,7 +829,7 @@
                             return n != ""
                         });
                     }
-                    if (split.length === 2) {
+                    if (split.length >= 2) { // Any Z or M value is ignored, as it is for points
                         var x_cord = split[0];
                         var y_cord = split[1];
 
