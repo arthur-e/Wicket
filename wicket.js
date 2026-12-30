@@ -155,7 +155,7 @@
             // (catastrophic backtracking). An empty body leaves group 2 undefined; see read().
             'typeStr': /^\s*(\w+)\s*\(\s*(?:(\S.*)(?:[\n\r\u2028\u2029]\s*)?)?\)\s*$/,
             'spaces': /\s+|\+/, // Matches the '+' or the empty space
-            'numeric': /-*\d+(\.*\d+)?/,
+            'numeric': /-*(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i, // e.g. "24", "-.5" or "-5.95E-06"
             'comma': /\s*,\s*/,
             'parenComma': /\)\s*,\s*\(/,
             'coord': /-*\d+\.*\d+ -*\d+\.*\d+/, // e.g. "24 -14"
@@ -528,7 +528,8 @@
         matches = this.regExes.typeStr.exec(str);
         if (matches) {
             this.type = matches[1].toLowerCase();
-            this.base = matches[2] || '';
+            // "1e+7" is the same as "1e7"; any other "+" stands for a space
+            this.base = (matches[2] || '').replace(/(\de)\+(?=\d)/gi, '$1');
             if (this.ingest[this.type]) {
                 this.components = this.ingest[this.type].apply(this, [this.base]);
             }

@@ -656,6 +656,32 @@ describe('Edge Cases: ', function () {
         expect(wkt.components).deep.equal([{ x: 30, y: 10 }]);
     });
 
+    it('should read coordinates in scientific notation', function () {
+        var small = {x: -0.0000059530773578, y: 51.268568078};
+        var large = {x: 15000000, y: 2000000};
+
+        expect(new Wkt.Wkt('POINT(-5.9530773578E-06 51.268568078)').components).deep.equal([small]);
+        expect(new Wkt.Wkt('POINT(1.5E7 2e+06)').components).deep.equal([large]);
+        expect(new Wkt.Wkt('LINESTRING(-5.9530773578E-06 51.268568078,1.5E7 2e+06)').components).deep.equal([small, large]);
+        expect(new Wkt.Wkt('MULTIPOINT((-5.9530773578E-06 51.268568078),(1.5E7 2e+06))').components).deep.equal([[small], [large]]);
+        expect(new Wkt.Wkt('MULTILINESTRING((-5.9530773578E-06 51.268568078,1.5E7 2e+06))').components).deep.equal([[small, large]]);
+        expect(new Wkt.Wkt('POLYGON((-5.9530773578E-06 51.268568078,1.5E7 2e+06))').components).deep.equal([[small, large]]);
+    });
+
+    it('should read back the small coordinates it writes', function () {
+        var wkt = new Wkt.Wkt({type: 'Point', coordinates: [-0.0000001, 51.5]});
+
+        expect(new Wkt.Wkt(wkt.write()).toJson().coordinates).deep.equal([-0.0000001, 51.5]);
+    });
+
+    it('should read coordinates without a digit before the decimal point', function () {
+        expect(new Wkt.Wkt('POINT(-.127 .5)').components).deep.equal([{x: -0.127, y: 0.5}]);
+    });
+
+    it('should still read "+" as a space', function () {
+        expect(new Wkt.Wkt('LINESTRING(30+10,1e-7+40)').components).deep.equal([{x: 30, y: 10}, {x: 0.0000001, y: 40}]);
+    });
+
     it('should read a POINT string with single-digit coordinates', function () {
         var test = {
             str: 'POINT(4 4)',
