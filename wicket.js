@@ -161,7 +161,9 @@
             'coord': /-*\d+\.*\d+ -*\d+\.*\d+/, // e.g. "24 -14"
             'doubleParenComma': /\)\s*\)\s*,\s*\(\s*\(/,
             'ogcTypes': /^(multi)?(point|line|polygon|box)?(string)?$/i, // Captures e.g. "Multi","Line","String"
-            'crudeJson': /^{.*"(type|coordinates|geometries|features)":.*}$/ // Attempts to recognize JSON strings
+            // Attempts to recognize JSON strings, with any whitespace that JSON allows. The key is
+            // looked up in a lookahead so that it is searched for only once.
+            'crudeJson': /^\s*\{(?=[\s\S]*"(type|coordinates|geometries|features)"\s*:)[\s\S]*\}\s*$/
         };
 
         /**
