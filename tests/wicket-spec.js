@@ -1967,6 +1967,15 @@ describe('GeoJSON Cases:', function () {
             expect(a.write()).deep.equal(cases.linestring.str);
         });
 
+        it('should parse GeoJSON strings with spaces and line breaks', function () {
+            var json = {type: 'Polygon', coordinates: [[[30, 10], [10, 20], [20, 40], [30, 10]]]};
+            var str = 'POLYGON((30 10,10 20,20 40,30 10))';
+
+            expect(new Wkt.Wkt('{"coordinates" : [[[30, 10], [10, 20], [20, 40], [30, 10]]], "type" : "Polygon"}').write()).equal(str);
+            expect(new Wkt.Wkt(JSON.stringify(json, null, 2)).write()).equal(str);
+            expect(new Wkt.Wkt(' ' + JSON.stringify(json) + '\n').write()).equal(str);
+        });
+
         it('should reject a Polygon string with a flat coordinate array', function () {
             expect(function () {
                 new Wkt.Wkt('{"type":"Polygon","coordinates":[1,2,3,4,5,6,1,2]}');
