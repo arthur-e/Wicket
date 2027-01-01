@@ -1167,12 +1167,27 @@ describe('Merged WKT Test Cases: ', function () {
             [{
                 x: 30,
                 y: 10
-            }, {
+            }],
+            [{
                 x: 25,
                 y: 45
             }]
         ]);
+        expect(a.components).deep.equal(new Wkt.Wkt(a.write()).components);
+        expect(a.toJson()).deep.equal({
+            type: 'MultiPoint',
+            coordinates: [[30, 10], [25, 45]]
+        });
 
+    });
+
+    it('should merge a POINT string into a MULTIPOINT made by merging POINT strings', function () {
+        var a = new Wkt.Wkt('POINT(1 2)');
+
+        a.merge(new Wkt.Wkt('POINT(3 4)'));
+        a.merge(new Wkt.Wkt('POINT(5 6)'));
+        expect(a.write()).equal('MULTIPOINT((1 2),(3 4),(5 6))');
+        expect(a.toJson().coordinates).deep.equal([[1, 2], [3, 4], [5, 6]]);
     });
 
     it('should merge LINESTRING strings together', function () {
