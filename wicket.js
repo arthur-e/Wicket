@@ -495,10 +495,6 @@
 
         switch (prefix) {
 
-            case 'point':
-                this.components = [this.components.concat(wkt.components)];
-                break;
-
             case 'multi':
                 this.components = this.components.concat((wkt.type.slice(0, 5) === 'multi') ? wkt.components : [wkt.components]);
                 break;
